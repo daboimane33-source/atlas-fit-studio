@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+body {
+  @apply bg-white text-neutral-800 font-sans antialiased;
+}
+
+::selection {
+  @apply bg-accent-400/30 text-primary-950;
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 focus-visible:ring-offset-2 focus-visible:ring-offset-primary-950;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-500 text-white shadow-lg shadow-accent-500/25 hover:-translate-y-0.5 hover:bg-accent-600 hover:shadow-xl hover:shadow-accent-500/30 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-white/40 text-white hover:-translate-y-0.5 hover:border-accent-400 hover:text-accent-300;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.25em] text-accent-500;
+  }
+
+  .section-title {
+    @apply mt-3 font-display text-3xl font-bold text-primary-950 sm:text-4xl lg:text-[2.6rem] lg:leading-[1.15];
+  }
+
+  .nav-link {
+    @apply relative inline-flex items-center px-1 py-2 text-sm font-medium leading-5 text-neutral-200 transition-colors duration-200 hover:text-white;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute inset-x-1 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-accent-400 transition-transform duration-300;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply scale-x-100;
+  }
+
+  .nav-link.active {
+    @apply text-white;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-sm text-neutral-800 placeholder-neutral-400 outline-none transition-all duration-200 focus:border-accent-500 focus:ring-2 focus:ring-accent-500/20;
+  }
+
+  .input-field.error {
+    @apply border-error-500 ring-2 ring-error-500/15;
+  }
+
+  .input-field.valid {
+    @apply border-success-500;
+  }
+
+  .error-text {
+    @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-error-600;
+  }
+
+  .field-valid {
+    @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-success-600;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reveal-fade {
+  opacity: 0;
+}
+
+.reveal-fade.is-visible {
+  animation: fade-in 0.9s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .reveal-fade {
+    opacity: 1;
+    animation: none !important;
+  }
+}
